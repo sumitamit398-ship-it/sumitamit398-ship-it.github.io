@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumit Kumar Maurya | Finance &amp; Business Analytics</title>
-<meta name="description" content="Sumit Kumar Maurya, PGDM in Finance and Business Analytics at Jaipuria Institute of Management, Lucknow. Banking operations at India Post Payments Bank, DCF valuation of Titan Company, Excel, SQL, Python and Power BI.">
+<meta name="description" content="Sumit Kumar Maurya, PGDM in Finance and Business Analytics at Jaipuria Institute of Management, Lucknow. Banking operations at India Post Payments Bank, a Power BI report on loan operations and credit risk, a DCF valuation of Titan Company, Excel, SQL and Python.">
 <link rel="canonical" href="https://sumitamit398-ship-it.github.io/">
 <meta property="og:title" content="Sumit Kumar Maurya">
 <meta property="og:description" content="PGDM in Finance and Business Analytics. Banking operations at India Post Payments Bank and a DCF valuation of Titan Company.">
@@ -116,6 +116,27 @@
   .insights dd { margin: 6px 0 0; }
   .takeaway { max-width: 42rem; margin: 40px 0 0; font-size: 1.1rem; }
 
+  /* dashboard screenshots (tabs) */
+  .dash { margin: 28px 0 0; }
+  .tabs { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .js .tabs { display: flex; }
+  .tab {
+    min-height: 42px; padding: 6px 16px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+    font: inherit; font-weight: 600; font-stretch: 110%; cursor: pointer; transition: background-color .2s ease, color .2s ease;
+  }
+  .tab:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .panel + .panel { margin-top: 28px; }
+  .js .panel + .panel { margin-top: 0; }
+  .shot { display: block; border: 2px solid var(--ink); background: #f2f2f2; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .panel-cap { max-width: 46rem; margin: 10px 0 0; font-size: .95rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; margin: 36px 0 0; }
+  .stats div { padding-top: 10px; border-top: 2px solid var(--ink); }
+  .stats dt { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; font-stretch: 118%; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stats dd { margin: 6px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+
   /* education timeline */
   .timeline { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
   .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: var(--ink); transform-origin: 0 50%; }
@@ -165,7 +186,7 @@
 
   @media (max-width: 860px) {
     .site-nav a:not(.btn) { display: none; }
-    .intro, .case-grid, .dcf-grid { grid-template-columns: 1fr; }
+    .intro, .case-grid, .dcf-grid, .stats { grid-template-columns: 1fr; }
     .intro p { font-size: 1.15rem; }
     .flow, .timeline { grid-template-columns: 1fr; gap: 22px 0; }
     .flow::before, .timeline::before { display: none; }
@@ -205,6 +226,7 @@
     .js .flow li, .js .timeline li { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s var(--ease); transition-delay: calc(var(--i) * 170ms + 250ms); }
     .js .flow.in li, .js .timeline.in li { opacity: 1; transform: none; }
 
+    .js .panel.show { animation: fadein .35s ease; }
     .js .rank i { opacity: 0; transform: scale(.2); transition: opacity .25s ease, transform .3s var(--ease); transition-delay: calc(var(--i) * 40ms); }
     .js .rank.in i { opacity: 1; transform: none; }
     .js .rank.in i.me { transform: scale(1.3); }
@@ -213,22 +235,24 @@
   @keyframes rise { to { transform: none; } }
   @keyframes grow { to { transform: none; } }
   @keyframes fadeup { to { opacity: 1; transform: none; } }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
   @media print {
     .ticker, .site-head, .actions, .contact .btn { display: none; }
     .contact { background: var(--paper); color: var(--ink); }
+    .js .panel[hidden] { display: block; }
   }
 </style>
 </head>
 <body id="top">
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>TITAN DCF</b>₹6,002<span class="up"></span>31%</span><span><b>EDD VERIFICATION</b>165 employees</span><span><b>FIELD SURVEY</b>150 respondents</span><span><b>AWARENESS GAP</b>70.7%</span><span><b>PGDM</b>74.17%</span><span><b>CUP QUEST</b>2nd of 15</span><span><b>ANALYTICA</b>3rd runner-up</span><span><b>TITAN DCF</b>₹6,002<span class="up"></span>31%</span><span><b>EDD VERIFICATION</b>165 employees</span><span><b>FIELD SURVEY</b>150 respondents</span><span><b>AWARENESS GAP</b>70.7%</span><span><b>PGDM</b>74.17%</span><span><b>CUP QUEST</b>2nd of 15</span><span><b>ANALYTICA</b>3rd runner-up</span></div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>POWER BI</b>loan ops &amp; credit risk</span><span><b>TITAN DCF</b>₹6,002<span class="up"></span>31%</span><span><b>EDD VERIFICATION</b>165 employees</span><span><b>FIELD SURVEY</b>150 respondents</span><span><b>AWARENESS GAP</b>70.7%</span><span><b>PGDM</b>74.17%</span><span><b>CUP QUEST</b>2nd of 15</span><span><b>ANALYTICA</b>3rd runner-up</span><span><b>POWER BI</b>loan ops &amp; credit risk</span><span><b>TITAN DCF</b>₹6,002<span class="up"></span>31%</span><span><b>EDD VERIFICATION</b>165 employees</span><span><b>FIELD SURVEY</b>150 respondents</span><span><b>AWARENESS GAP</b>70.7%</span><span><b>PGDM</b>74.17%</span><span><b>CUP QUEST</b>2nd of 15</span><span><b>ANALYTICA</b>3rd runner-up</span></div></div>
 
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="#top">Sumit Kumar Maurya</a>
     <nav class="site-nav" aria-label="Sections">
       <a href="#work">Work</a>
-      <a href="#project">Project</a>
+      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -243,7 +267,7 @@
     <h1 class="hero-name"><span class="hero-line"><span>Sumit Kumar</span></span> <span class="hero-line"><span>Maurya</span></span></h1>
     <hr class="hero-rule">
     <div class="intro">
-      <p>PGDM student in Finance and Business Analytics at Jaipuria Institute of Management, Lucknow. I&#8217;ve worked on banking operations at India Post Payments Bank and built a DCF valuation of Titan Company. I&#8217;m looking for roles in credit operations, banking operations and financial analysis.</p>
+      <p>PGDM student in Finance and Business Analytics at Jaipuria Institute of Management, Lucknow. I&#8217;ve worked on banking operations at India Post Payments Bank, and built a Power BI report on loan operations and credit risk and a DCF valuation of Titan Company. I&#8217;m looking for roles in credit operations, banking operations and financial analysis.</p>
       <div class="actions">
         <a class="btn btn-solid" href="Sumit_Kumar_Maurya_Resume.pdf" download>Download résumé (PDF)</a>
         <a class="btn" href="https://www.linkedin.com/in/sumitkmaurya123/" target="_blank" rel="noopener">LinkedIn profile</a>
@@ -297,8 +321,72 @@
     </article>
   </section>
 
-  <section id="project" class="block wrap" aria-labelledby="project-title">
-    <h2 id="project-title" class="block-title">Project</h2>
+  <section id="projects" class="block wrap" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="block-title">Projects</h2>
+    <article class="case">
+      <header class="case-head">
+        <h3>Loan operations and credit risk dashboard</h3>
+        <p class="meta">Power BI project, 2026</p>
+      </header>
+      <p class="lede">A three-page Power BI report on 6,211 applications to a retail lender: how fast loans move from application to disbursal, where SLAs slip, and how the loan book performs afterwards. The data is synthetic, generated in Python.</p>
+
+      <figure class="dash">
+        <div class="tabs" role="tablist" aria-label="Report pages">
+          <button class="tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button><button class="tab" type="button" role="tab" id="tab-operations" aria-controls="panel-operations" aria-selected="false" tabindex="-1">Operations &amp; SLA</button><button class="tab" type="button" role="tab" id="tab-credit_risk" aria-controls="panel-credit_risk" aria-selected="false" tabindex="-1">Credit risk</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+          <a class="shot" href="assets/pbi/overview.png" target="_blank" rel="noopener" title="Open the full-size screenshot">
+            <img src="assets/pbi/overview-1600.webp" srcset="assets/pbi/overview-960.webp 960w, assets/pbi/overview-1600.webp 1600w"
+                 sizes="(min-width: 76rem) 68rem, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Overview page: six KPI cards (6,211 applications, 73.5% approval rate, ₹499.6 Cr disbursed, 6.7 days average turnaround, 73.9% SLA compliance, 1.9% GNPA), monthly disbursements, disbursals by product for two financial years, a 12-branch scorecard and disbursals by sourcing channel.">
+          </a>
+          <p class="panel-cap"><strong>Overview.</strong> KPIs, monthly disbursements, disbursals by product and year, a branch scorecard and the sourcing-channel mix.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-operations" aria-labelledby="tab-operations">
+          <a class="shot" href="assets/pbi/operations.png" target="_blank" rel="noopener" title="Open the full-size screenshot">
+            <img src="assets/pbi/operations-1600.webp" srcset="assets/pbi/operations-960.webp 960w, assets/pbi/operations-1600.webp 1600w"
+                 sizes="(min-width: 76rem) 68rem, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Operations and SLA page: funnel from 6,211 applications to 4,083 disbursals, days in each stage by product, rejections led by high FOIR, SLA compliance by branch with Patna lowest at 53.1%, SLA compliance by channel with DSA lowest at 62.3%, and document-check days falling after October 2025.">
+          </a>
+          <p class="panel-cap"><strong>Operations &amp; SLA.</strong> Application funnel, days spent in each stage, rejection reasons, SLA compliance by branch and channel, and monthly document-check time.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-credit_risk" aria-labelledby="tab-credit_risk">
+          <a class="shot" href="assets/pbi/credit_risk.png" target="_blank" rel="noopener" title="Open the full-size screenshot">
+            <img src="assets/pbi/credit_risk-1600.webp" srcset="assets/pbi/credit_risk-960.webp 960w, assets/pbi/credit_risk-1600.webp 1600w"
+                 sizes="(min-width: 76rem) 68rem, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Credit risk page: ₹409.5 Cr outstanding, 1.9% GNPA, 3.4% PAR 30+, default rate falling from 11.2% below a 650 credit score to 0.6% at 800 and above, default rate rising with FOIR, overdue book by DPD bucket, GNPA by product, a credit score by FOIR heat map and default rate by sourcing channel.">
+          </a>
+          <p class="panel-cap"><strong>Credit risk.</strong> Outstanding book, GNPA, PAR 30+, default rate by credit score, FOIR, product and channel, and a score-by-FOIR heat map.</p>
+        </div>
+      </figure>
+
+      <dl class="stats">
+        <div>
+          <dt><span aria-hidden="true" data-count="53.1" data-dec="1" data-suffix="%">53.1%</span><span class="sr-only">53.1%</span></dt>
+          <dd>Patna&#8217;s SLA compliance, the lowest of 12 branches (73.9% overall).</dd>
+        </div>
+        <div>
+          <dt><span aria-hidden="true" data-count="30.8" data-dec="1" data-suffix="%">30.8%</span><span class="sr-only">30.8%</span></dt>
+          <dd>Default rate where a credit score below 650 meets a FOIR of 45&#8211;60%.</dd>
+        </div>
+        <div>
+          <dt><span aria-hidden="true" data-count="14.1" data-dec="1" data-prefix="₹" data-suffix=" Cr">₹14.1 Cr</span><span class="sr-only">₹14.1 Cr</span></dt>
+          <dd>Of the ₹409.5 Cr book is more than 30 days past due (PAR 30+ of 3.4%).</dd>
+        </div>
+      </dl>
+
+      <p class="flow-title">How I built it</p>
+      <ol class="flow reveal">
+        <li style="--i:0"><b>Data</b>A seeded Python generator: 6,211 applications across 12 branches and 5 loan products.</li>
+        <li style="--i:1"><b>Model</b>Power Query cleaning, a star schema with a date table, and 27 DAX measures.</li>
+        <li style="--i:2"><b>Report</b>Three pages with year, product and region slicers that stay in sync.</li>
+        <li style="--i:3"><b>Check</b>Every headline number recomputed in pandas against the DAX.</li>
+      </ol>
+
+      <p class="takeaway"><strong>What the numbers say.</strong> DSA-sourced files are the slowest to disburse and the most likely to default, so tighter DSA pre-screening would help on both counts. The document-check backlog in Patna and Bhubaneswar is the biggest single drag on SLA.</p>
+      <div class="links">
+        <a class="btn btn-solid" href="https://github.com/sumitamit398-ship-it/loan-ops-credit-risk-powerbi" target="_blank" rel="noopener">View the project on GitHub</a>
+        <a class="btn" href="https://github.com/sumitamit398-ship-it/loan-ops-credit-risk-powerbi/raw/main/Loan_Operations_Credit_Risk.pbix">Download the .pbix</a>
+      </div>
+    </article>
+
     <article class="case">
       <header class="case-head">
         <h3>Titan Company DCF valuation</h3>
@@ -367,8 +455,8 @@
       <thead><tr><th scope="col">Skill</th><th scope="col">Where I&#8217;ve used it</th></tr></thead>
       <tbody>
         <tr><th scope="row">Excel</th><td>3-sheet DCF model of Titan Company; Data Analyst certification</td></tr>
-        <tr><th scope="row">SQL and Python</th><td>Data Analyst certification from Tutedude</td></tr>
-        <tr><th scope="row">Power BI</th><td>Interactive dashboards</td></tr>
+        <tr><th scope="row">SQL and Python</th><td>Data Analyst certification from Tutedude; Python data generator and checks for the Power BI loan report</td></tr>
+        <tr><th scope="row">Power BI</th><td>3-page loan operations and credit risk report: Power Query, star schema, 27 DAX measures</td></tr>
         <tr><th scope="row">Dashboard design</th><td>ANALYTICA, 3rd runner-up among 15 teams</td></tr>
         <tr><th scope="row">PESTLE and SWOT</th><td>Analysis of the India Post Payments Bank field survey</td></tr>
         <tr><th scope="row">Survey research</th><td>14-question survey of 150 respondents in Barabanki</td></tr>
@@ -463,6 +551,43 @@
   var root = document.documentElement;
   root.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  [].slice.call(document.querySelectorAll('[role="tablist"]')).forEach(function (list) {
+    var tabs = [].slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab, p = document.getElementById(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        p.hidden = !on;
+        if (on) { p.classList.remove("show"); void p.offsetWidth; p.classList.add("show"); }
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t); });
+      t.addEventListener("keydown", function (e) {
+        var n = tabs.length, j = null;
+        if (e.key === "ArrowRight") j = (i + 1) % n;
+        else if (e.key === "ArrowLeft") j = (i - 1 + n) % n;
+        else if (e.key === "Home") j = 0;
+        else if (e.key === "End") j = n - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+    select(tabs[0]);
+  });
+
+  // fetch the hidden screenshots once the viewer gets close, so switching tabs is instant
+  var dash = document.querySelector(".dash");
+  if (dash && "IntersectionObserver" in window) {
+    var pre = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      pre.disconnect();
+      [].slice.call(dash.querySelectorAll("img")).forEach(function (img) { img.loading = "eager"; });
+    }, { rootMargin: "600px 0px" });
+    pre.observe(dash);
+  }
 
   var bar = document.querySelector(".progress span");
   var pending = false;
