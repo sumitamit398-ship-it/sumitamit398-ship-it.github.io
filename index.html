@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumit Kumar Maurya | Finance &amp; Business Analytics</title>
-<meta name="description" content="Sumit Kumar Maurya, PGDM in Finance and Business Analytics at Jaipuria Institute of Management, Lucknow. Banking operations at India Post Payments Bank, a Power BI report on loan operations and credit risk, a DCF valuation of Titan Company, Excel, SQL and Python.">
+<meta name="description" content="Sumit Kumar Maurya, PGDM in Finance and Business Analytics at Jaipuria Institute of Management, Lucknow. Banking operations at India Post Payments Bank, a Power BI report on loan operations and credit risk, a Python loan eligibility checker and a DCF valuation of Titan Company.">
 <link rel="canonical" href="https://sumitamit398-ship-it.github.io/">
 <meta property="og:title" content="Sumit Kumar Maurya">
 <meta property="og:description" content="PGDM in Finance and Business Analytics. Banking operations at India Post Payments Bank and a DCF valuation of Titan Company.">
@@ -131,6 +131,14 @@
   .shot { display: block; border: 2px solid var(--ink); background: #f2f2f2; }
   .shot img { display: block; width: 100%; height: auto; }
   .panel-cap { max-width: 46rem; margin: 10px 0 0; font-size: .95rem; }
+  .shot-chart { background: var(--paper); }
+
+  /* code excerpt */
+  .code { margin: 40px 0 0; }
+  .code pre { margin: 0; padding: 18px 20px; border: 2px solid var(--ink); overflow-x: auto; font: .9rem/1.6 ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace; tab-size: 4; }
+  .code pre b { font-weight: 700; }
+  .code figcaption { max-width: 46rem; margin-top: 10px; font-size: .95rem; }
+  .code figcaption code { font: .9em ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace; }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; margin: 36px 0 0; }
   .stats div { padding-top: 10px; border-top: 2px solid var(--ink); }
   .stats dt { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; font-stretch: 118%; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -245,7 +253,7 @@
 </style>
 </head>
 <body id="top">
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>POWER BI</b>loan ops &amp; credit risk</span><span><b>TITAN DCF</b>₹6,002<span class="up"></span>31%</span><span><b>EDD VERIFICATION</b>165 employees</span><span><b>FIELD SURVEY</b>150 respondents</span><span><b>AWARENESS GAP</b>70.7%</span><span><b>PGDM</b>74.17%</span><span><b>CUP QUEST</b>2nd of 15</span><span><b>ANALYTICA</b>3rd runner-up</span><span><b>POWER BI</b>loan ops &amp; credit risk</span><span><b>TITAN DCF</b>₹6,002<span class="up"></span>31%</span><span><b>EDD VERIFICATION</b>165 employees</span><span><b>FIELD SURVEY</b>150 respondents</span><span><b>AWARENESS GAP</b>70.7%</span><span><b>PGDM</b>74.17%</span><span><b>CUP QUEST</b>2nd of 15</span><span><b>ANALYTICA</b>3rd runner-up</span></div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>POWER BI</b>loan ops &amp; credit risk</span><span><b>PYTHON</b>loan eligibility checker</span><span><b>TITAN DCF</b>₹6,002<span class="up"></span>31%</span><span><b>EDD VERIFICATION</b>165 employees</span><span><b>FIELD SURVEY</b>150 respondents</span><span><b>AWARENESS GAP</b>70.7%</span><span><b>PGDM</b>74.17%</span><span><b>CUP QUEST</b>2nd of 15</span><span><b>ANALYTICA</b>3rd runner-up</span><span><b>POWER BI</b>loan ops &amp; credit risk</span><span><b>PYTHON</b>loan eligibility checker</span><span><b>TITAN DCF</b>₹6,002<span class="up"></span>31%</span><span><b>EDD VERIFICATION</b>165 employees</span><span><b>FIELD SURVEY</b>150 respondents</span><span><b>AWARENESS GAP</b>70.7%</span><span><b>PGDM</b>74.17%</span><span><b>CUP QUEST</b>2nd of 15</span><span><b>ANALYTICA</b>3rd runner-up</span></div></div>
 
 <header class="site-head">
   <div class="wrap head-row">
@@ -267,7 +275,7 @@
     <h1 class="hero-name"><span class="hero-line"><span>Sumit Kumar</span></span> <span class="hero-line"><span>Maurya</span></span></h1>
     <hr class="hero-rule">
     <div class="intro">
-      <p>PGDM student in Finance and Business Analytics at Jaipuria Institute of Management, Lucknow. I&#8217;ve worked on banking operations at India Post Payments Bank, and built a Power BI report on loan operations and credit risk and a DCF valuation of Titan Company. I&#8217;m looking for roles in credit operations, banking operations and financial analysis.</p>
+      <p>PGDM student in Finance and Business Analytics at Jaipuria Institute of Management, Lucknow. I&#8217;ve worked on banking operations at India Post Payments Bank, and built a Power BI report on loan operations and credit risk, a Python loan eligibility checker and a DCF valuation of Titan Company. I&#8217;m looking for roles in credit operations, banking operations and financial analysis.</p>
       <div class="actions">
         <a class="btn btn-solid" href="Sumit_Kumar_Maurya_Resume.pdf" download>Download résumé (PDF)</a>
         <a class="btn" href="https://www.linkedin.com/in/sumitkmaurya123/" target="_blank" rel="noopener">LinkedIn profile</a>
@@ -389,6 +397,90 @@
 
     <article class="case">
       <header class="case-head">
+        <h3>Loan EMI and eligibility checker</h3>
+        <p class="meta">Python project, 2026</p>
+      </header>
+      <p class="lede">A Python tool for the first checks a lender runs on a loan application: the EMI, FOIR, an approve, refer or reject decision with reasons, and the largest loan the applicant can afford. It screens 300 new applications in one go and tests the rules on 4,083 past loans. The data is synthetic.</p>
+
+      <figure class="dash">
+        <div class="tabs" role="tablist" aria-label="Project outputs">
+          <button class="tab" type="button" role="tab" id="tab-py-repayment" aria-controls="panel-py-repayment" aria-selected="true">One applicant</button><button class="tab" type="button" role="tab" id="tab-py-screening" aria-controls="panel-py-screening" aria-selected="false" tabindex="-1">300 applications</button><button class="tab" type="button" role="tab" id="tab-py-backtest" aria-controls="panel-py-backtest" aria-selected="false" tabindex="-1">Back-test</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-py-repayment" aria-labelledby="tab-py-repayment">
+          <a class="shot shot-chart" href="assets/py/repayment.png" target="_blank" rel="noopener" title="Open the full-size chart">
+            <img src="assets/py/repayment-1600.webp" srcset="assets/py/repayment-960.webp 960w, assets/py/repayment-1600.webp 1600w"
+                 sizes="(min-width: 76rem) 68rem, 92vw" width="1600" height="960" loading="lazy" decoding="async" alt="Stacked area chart titled Where each EMI goes: ₹5,00,000 at 11% for 36 months, an EMI of ₹16,369 a month and ₹89,297 of interest in total. The interest part of each EMI shrinks from about ₹4,600 in month 1 to almost nothing by month 36, while the principal part grows.">
+          </a>
+          <p class="panel-cap"><strong>One applicant.</strong> How each ₹16,369 EMI on a ₹5 lakh, 36-month loan at 11% splits between interest and principal. The month-by-month schedule is also saved to Excel.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-py-screening" aria-labelledby="tab-py-screening">
+          <a class="shot shot-chart" href="assets/py/screening.png" target="_blank" rel="noopener" title="Open the full-size chart">
+            <img src="assets/py/screening-1600.webp" srcset="assets/py/screening-960.webp 960w, assets/py/screening-1600.webp 1600w"
+                 sizes="(min-width: 76rem) 68rem, 92vw" width="1600" height="960" loading="lazy" decoding="async" alt="Two bar charts for 300 new loan applications. Decisions: 153 approve (51%), 63 refer (21%) and 84 reject (28%). Rules that flagged files: credit score 650 to 699, 60; FOIR above 60%, 59; FOIR 50 to 60%, 26; credit score below 650, 20; age outside 21 to 60, 13; income below ₹15,000, 1.">
+          </a>
+          <p class="panel-cap"><strong>300 applications.</strong> Decisions for 300 new applications and the rules that flagged them. The results go to a four-sheet Excel workbook.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-py-backtest" aria-labelledby="tab-py-backtest">
+          <a class="shot shot-chart" href="assets/py/backtest.png" target="_blank" rel="noopener" title="Open the full-size chart">
+            <img src="assets/py/backtest-1600.webp" srcset="assets/py/backtest-960.webp 960w, assets/py/backtest-1600.webp 1600w"
+                 sizes="(min-width: 76rem) 68rem, 92vw" width="1600" height="960" loading="lazy" decoding="async" alt="Bar chart of the default rate on 4,083 past loans by the decision the rules would give: approve 1.0% of 3,032 loans, refer 4.4% of 777 and reject 6.6% of 274, against 2.0% for all loans.">
+          </a>
+          <p class="panel-cap"><strong>Back-test.</strong> Default rate on 4,083 past loans, grouped by the decision the rules would have made.</p>
+        </div>
+      </figure>
+
+      <dl class="stats">
+        <div>
+          <dt><span aria-hidden="true" data-count="63" data-suffix="%">63%</span><span class="sr-only">63%</span></dt>
+          <dd>Of past defaults fall in the 26% of loans the rules would refer or reject.</dd>
+        </div>
+        <div>
+          <dt><span aria-hidden="true" data-count="1.0" data-dec="1" data-suffix="%">1.0%</span><span class="sr-only">1.0%</span></dt>
+          <dd>Default rate on loans the rules would approve, against 6.6% on loans they would reject.</dd>
+        </div>
+        <div>
+          <dt><span aria-hidden="true" data-count="55">55</span><span class="sr-only">55</span></dt>
+          <dd>Of 300 new applicants fail only on FOIR, so each gets a counter-offer: the largest loan that keeps FOIR within 50%.</dd>
+        </div>
+      </dl>
+
+      <p class="flow-title">How it works</p>
+      <ol class="flow reveal">
+        <li style="--i:0"><b>Input</b>One applicant typed in at the terminal, or 300 applications read from a CSV with pandas.</li>
+        <li style="--i:1"><b>Calculate</b>EMI, FOIR and the largest loan the applicant can afford within 50% FOIR.</li>
+        <li style="--i:2"><b>Decide</b>Approve, refer or reject, with every broken rule kept as a reason and saved to Excel.</li>
+        <li style="--i:3"><b>Back-test</b>The same rules run on 4,083 past loans whose outcome is known.</li>
+      </ol>
+
+      <figure class="code">
+        <pre tabindex="0" role="region" aria-label="Python code from loan_rules.py"><code><b>if</b> credit_score &lt; SCORE_REJECT_BELOW:
+    reject_reasons.append(f"Credit score below {SCORE_REJECT_BELOW}")
+<b>elif</b> credit_score &lt; SCORE_REFER_BELOW:
+    refer_reasons.append(f"Credit score {SCORE_REJECT_BELOW}-{SCORE_REFER_BELOW - 1}")
+
+<b>if</b> foir &gt; FOIR_REJECT_ABOVE:
+    reject_reasons.append(f"FOIR above {FOIR_REJECT_ABOVE}%")
+<b>elif</b> foir &gt; FOIR_LIMIT:
+    refer_reasons.append(f"FOIR {FOIR_LIMIT}-{FOIR_REJECT_ABOVE}%")
+
+<b>if</b> reject_reasons:
+    decision = "Reject"
+<b>elif</b> refer_reasons:
+    decision = "Refer"
+<b>else</b>:
+    decision = "Approve"</code></pre>
+        <figcaption>The credit policy in code, from <code>loan_rules.py</code>. Every broken rule is kept as a reason, so a referred or rejected applicant can be told why.</figcaption>
+      </figure>
+
+      <p class="takeaway"><strong>What the numbers say.</strong> Four simple rules already separate risky loans: past loans the rules would reject defaulted more than six times as often as those they would approve. The price is 256 loans that never defaulted but would have been turned away, so where the reject limits sit is a trade-off between fewer defaults and lost business.</p>
+      <div class="links">
+        <a class="btn btn-solid" href="https://github.com/sumitamit398-ship-it/loan-emi-eligibility-checker" target="_blank" rel="noopener">View the code on GitHub</a>
+        <a class="btn" href="https://github.com/sumitamit398-ship-it/loan-emi-eligibility-checker/archive/refs/heads/main.zip">Download the project (.zip)</a>
+      </div>
+    </article>
+
+    <article class="case">
+      <header class="case-head">
         <h3>Titan Company DCF valuation</h3>
         <p class="meta">Academic project, 2026</p>
       </header>
@@ -455,7 +547,8 @@
       <thead><tr><th scope="col">Skill</th><th scope="col">Where I&#8217;ve used it</th></tr></thead>
       <tbody>
         <tr><th scope="row">Excel</th><td>3-sheet DCF model of Titan Company; Data Analyst certification</td></tr>
-        <tr><th scope="row">SQL and Python</th><td>Data Analyst certification from Tutedude; Python data generator and checks for the Power BI loan report</td></tr>
+        <tr><th scope="row">Python</th><td>Loan EMI and eligibility checker (pandas, matplotlib, openpyxl); data generator and checks for the Power BI report; Data Analyst certification from Tutedude</td></tr>
+        <tr><th scope="row">SQL</th><td>Data Analyst certification from Tutedude</td></tr>
         <tr><th scope="row">Power BI</th><td>3-page loan operations and credit risk report: Power Query, star schema, 27 DAX measures</td></tr>
         <tr><th scope="row">Dashboard design</th><td>ANALYTICA, 3rd runner-up among 15 teams</td></tr>
         <tr><th scope="row">PESTLE and SWOT</th><td>Analysis of the India Post Payments Bank field survey</td></tr>
@@ -579,14 +672,15 @@
   });
 
   // fetch the hidden screenshots once the viewer gets close, so switching tabs is instant
-  var dash = document.querySelector(".dash");
-  if (dash && "IntersectionObserver" in window) {
-    var pre = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      pre.disconnect();
-      [].slice.call(dash.querySelectorAll("img")).forEach(function (img) { img.loading = "eager"; });
-    }, { rootMargin: "600px 0px" });
-    pre.observe(dash);
+  if ("IntersectionObserver" in window) {
+    [].slice.call(document.querySelectorAll(".dash")).forEach(function (dash) {
+      var pre = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        pre.disconnect();
+        [].slice.call(dash.querySelectorAll("img")).forEach(function (img) { img.loading = "eager"; });
+      }, { rootMargin: "600px 0px" });
+      pre.observe(dash);
+    });
   }
 
   var bar = document.querySelector(".progress span");
